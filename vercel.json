@@ -1,0 +1,19 @@
+{
+  "headers": [
+    {
+      "source": "/api/chat",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "https://medical-bill-navigator-patient-frontend.vercel.app" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" },
+        { "key": "Access-Control-Allow-Credentials", "value": "true" }
+      ]
+    }
+  ],
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 90
+    }
+  }
+}
+

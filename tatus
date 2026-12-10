@@ -1,0 +1,52 @@
+[1mdiff --git a/api/chat.js b/api/chat.js[m
+[1mindex 29efd59..0e9c2cf 100644[m
+[1m--- a/api/chat.js[m
+[1m+++ b/api/chat.js[m
+[36m@@ -81,10 +81,10 @@[m [mRespond like a helpful assistant, not just a responder.`[m
+         messages: fullMessages,[m
+       });[m
+ [m
+[31m-      let reply = completion.choices[0].message.content;[m
+[32m+[m[32mlet reply = completion.choices[0].message.content;[m
+ console.log("🤖 GPT reply:", reply);[m
+ [m
+[31m-// Extract the letter content[m
+[32m+[m[32m// 🧠 Try to extract a clean letter from tags or fallback to anything that starts with "Dear"[m
+ let letterBody = '';[m
+ const sampleMatch = reply.match(/\[Begin Sample Appeal Letter\]([\s\S]*?)\[End Sample Appeal Letter\]/i);[m
+ if (sampleMatch) {[m
+[36m@@ -96,24 +96,25 @@[m [mif (sampleMatch) {[m
+   }[m
+ }[m
+ [m
+[31m-// Format full letter[m
+[32m+[m[32m// 📝 Format the full downloadable letter[m
+ const formattedLetter = `[m
+[31m-[Your Name][m
+[31m-[Your Address][m
+[31m-[City, State, ZIP][m
+[31m-[Your Email Address][m
+[32m+[m[32m[Your Name][m[41m  [m
+[32m+[m[32m[Your Address][m[41m  [m
+[32m+[m[32m[City, State, ZIP][m[41m  [m
+[32m+[m[32m[Your Email Address][m[41m  [m
+ ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}[m
+ [m
+[31m-[Insurance Company Name][m
+[31m-Attn: Claims Appeal Department[m
+[31m-[Insurance Company Address][m
+[31m-[City, State, ZIP][m
+[32m+[m[32m[Insurance Company Name][m[41m  [m
+[32m+[m[32mAttn: Claims Appeal Department[m[41m  [m
+[32m+[m[32m[Insurance Company Address][m[41m  [m
+[32m+[m[32m[City, State, ZIP][m[41m  [m
+ [m
+ Subject: Formal Appeal of Denied Emergency Room Claim — Claim #[Your Claim Number][m
+ [m
+ ${letterBody || reply}[m
+ `.trim();[m
+ [m
+[32m+[m
+ lastLetter = formattedLetter;[m
+ [m
+ reply = reply.replace([m

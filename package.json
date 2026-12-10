@@ -1,0 +1,27 @@
+{
+  "name": "medical-bill-navigator-patient",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RGriffin20/medical-bill-navigator-patient-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RGriffin20/medical-bill-navigator-patient-backend/issues"
+  },
+  "homepage": "https://github.com/RGriffin20/medical-bill-navigator-patient-backend#readme",
+  "description": "",
+  "dependencies": {
+    "docx": "^9.3.0",
+    "dotenv": "^16.4.7",
+    "node-fetch": "^2.7.0",
+    "openai": "^4.95.1",
+    "uuid": "^11.1.0"
+  }
+}

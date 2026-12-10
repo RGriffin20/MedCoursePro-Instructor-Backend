@@ -1,0 +1,56 @@
+[33mcommit e410df0176b8b5455bb1ebfe7f44de15705089d5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Rebecca Griffin <Rebecca.griffin@loving-leadership.com>
+Date:   Tue Apr 22 14:30:36 2025 -0500
+
+    Fix .gitattributes to normalize line endings
+
+[1mdiff --git a/api/download.js b/api/download.js[m
+[1mindex 78b1efa..3213412 100644[m
+[1m--- a/api/download.js[m
+[1m+++ b/api/download.js[m
+[36m@@ -18,8 +18,10 @@[m [mmodule.exports = async function handler(req, res) {[m
+ [m
+     const paragraphs = [];[m
+ [m
+[31m-    // ✅ Clean raw HTML tags[m
+[31m-    const cleanText = letterContent.replace(/<\/?[^>]+(>|$)/g, "");[m
+[32m+[m[32m    // ✅ Remove HTML tags and heading symbols[m
+[32m+[m[32m    const cleanText = letterContent[m
+[32m+[m[32m      .replace(/<\/?[^>]+(>|$)/g, "") // strip HTML tags[m
+[32m+[m[32m      .replace(/^\s*#+\s*/gm, "")     // remove markdown headings[m
+ [m
+     const blocks = cleanText.split(/\n{2,}/); // Paragraphs separated by blank lines[m
+ [m
+[36m@@ -27,7 +29,7 @@[m [mmodule.exports = async function handler(req, res) {[m
+       const lines = block.split("\n").filter(line => line.trim());[m
+ [m
+       for (let line of lines) {[m
+[31m-        const bulletMatch = line.match(/^[-•●]\s+(.*)/); // Bullet detection[m
+[32m+[m[32m        const bulletMatch = line.match(/^[-•●]\s+(.*)/); // detect bullets[m
+         const runs = [];[m
+ [m
+         // ✅ Convert **bold** text to bold runs[m
+[36m@@ -40,17 +42,16 @@[m [mmodule.exports = async function handler(req, res) {[m
+           }[m
+         }[m
+ [m
+[31m-        if (bulletMatch) {[m
+[32m+[m[32m        if (runs.length > 0) {[m
+           paragraphs.push(new Paragraph({[m
+[31m-            bullet: { level: 0 },[m
+[32m+[m[32m            ...(bulletMatch ? { bullet: { level: 0 } } : {}),[m
+             children: runs[m
+           }));[m
+[31m-        } else {[m
+[31m-          paragraphs.push(new Paragraph({ children: runs }));[m
+         }[m
+       }[m
+ [m
+[31m-      paragraphs.push(new Paragraph()); // Blank line between blocks[m
+[32m+[m[32m      // ✅ Add spacing between blocks[m
+[32m+[m[32m      paragraphs.push(new Paragraph());[m
+     }[m
+ [m
+     const doc = new Document({[m
+* is not a valid attribute name: .gitattributes:1
+* is not a valid attribute name: .gitattributes:1
